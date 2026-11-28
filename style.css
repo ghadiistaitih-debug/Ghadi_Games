@@ -1,0 +1,121 @@
+/* تنسيق عام للصفحة */
+body {
+  background-color: #0f172a; /* خلفية داكنة وعصرية تناسب الألعاب */
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  margin: 0;
+  display: grid;
+  place-items: center; /* توسيط المحتوى أفقياً وعمودياً */
+  min-height: 100vh;   /* ضمان أن تكون الصفحة بحجم الشاشة بالكامل */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.top-bar {
+  text-align: center;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.badge {
+  font-size: 2.5rem;
+}
+
+#main-title {
+  margin: 0;
+  font-size: 2rem;
+  color: #38bdf8;
+}
+
+#subtitle {
+  margin: 5px 0 0 0;
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+/* شبكة الألعاب بنظام Grid احترافي */
+.friv-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+/* بطاقة اللعبة - موحدة الحجم تماماً */
+.game-tile {
+  background: #1e293b;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 170px; /* ارتفاع ثابت لكل المربعات */
+  padding: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer; /* جعل الماوس يظهر على شكل يد عند الوقوف على البطاقة */
+}
+
+/* تأثير احترافي عند وضع الماوس على البطاقة بالكامل */
+.game-tile:hover {
+  transform: translateY(-6px);
+  background: #334155;
+  border-color: #38bdf8;
+  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+}
+
+/* توحيد مقاسات الصور وتكبيرها قليلاً بسلاسة عند وضع الماوس */
+.game-tile img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover; /* الأداة السحرية لضبط الصور مهما كانت أبعادها الأصلية */
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease; /* جعل عملية التكبير سلسة */
+}
+
+/* تكبير الصورة حصراً عند وضع الماوس عليها */
+.game-tile:hover img {
+  transform: scale(1.1); /* تكبير الصورة بنسبة 10% */
+}
+
+/* الأيقونات البديلة (للألعاب القادمة) لتطابق حجم الصور مع تأثير التكبير */
+.placeholder-icon {
+  font-size: 2.5rem;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.game-tile:hover .placeholder-icon {
+  transform: scale(1.1);
+}
+
+/* اسم اللعبة بشكل مرتب */
+.game-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* إضافة نقاط (...) إذا كان الاسم طويلاً جداً */
+  color: #f1f5f9;
+}
