@@ -4,16 +4,27 @@ body {
   color: #fff;
   font-family: 'Fredoka', sans-serif;
   margin: 0;
-  display: grid;
-  place-items: center; /* توسيط المحتوى أفقياً وعمودياً */
-  min-height: 100vh;   /* ضمان أن تكون الصفحة بحجم الشاشة بالكامل */
+  min-height: 100vh;   
   padding: 20px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* الحاوية العامة لتنظيم المحتوى */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .top-bar {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
   width: 100%;
 }
 
@@ -22,6 +33,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 15px;
+  flex-wrap: wrap; /* يمنع تداخل العناصر على الشاشات الصغيرة جداً */
 }
 
 .badge {
@@ -30,21 +42,21 @@ body {
 
 #main-title {
   margin: 0;
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2rem); /* حجم خط متجاوب مع الشاشة */
   color: #38bdf8;
 }
 
 #subtitle {
   margin: 5px 0 0 0;
   color: #94a3b8;
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 2vw, 1rem);
 }
 
-/* شبكة الألعاب بنظام Grid احترافي */
+/* شبكة الألعاب بنظام Grid احترافي ومتجاوب */
 .friv-board {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* تصغير الحد الأدنى قليلاً ليلائم الهواتف الصغيرة */
+  gap: 15px;
   max-width: 900px;
   width: 100%;
   margin: 0 auto;
@@ -61,12 +73,12 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 170px; /* ارتفاع ثابت لكل المربعات */
+  height: 160px; 
   padding: 15px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
   border: 2px solid transparent;
   transition: all 0.3s ease;
-  cursor: pointer; /* جعل الماوس يظهر على شكل يد عند الوقوف على البطاقة */
+  cursor: pointer;
 }
 
 /* تأثير احترافي عند وضع الماوس على البطاقة بالكامل */
@@ -77,26 +89,24 @@ body {
   box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
 }
 
-/* توحيد مقاسات الصور وتكبيرها قليلاً بسلاسة عند وضع الماوس */
+/* توحيد مقاسات الصور وتكبيرها قليلاً بسلاسة */
 .game-tile img {
-  width: 75px;
-  height: 75px;
-  object-fit: cover; /* الأداة السحرية لضبط الصور مهما كانت أبعادها الأصلية */
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
   border-radius: 14px;
   margin-bottom: 12px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease; /* جعل عملية التكبير سلسة */
+  transition: transform 0.3s ease;
 }
 
-/* تكبير الصورة حصراً عند وضع الماوس عليها */
 .game-tile:hover img {
-  transform: scale(1.1); /* تكبير الصورة بنسبة 10% */
+  transform: scale(1.1);
 }
 
-/* الأيقونات البديلة (للألعاب القادمة) لتطابق حجم الصور مع تأثير التكبير */
 .placeholder-icon {
   font-size: 2.5rem;
-  height: 75px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,14 +118,35 @@ body {
   transform: scale(1.1);
 }
 
-/* اسم اللعبة بشكل مرتب */
 .game-label {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
   text-align: center;
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis; /* إضافة نقاط (...) إذا كان الاسم طويلاً جداً */
+  text-overflow: ellipsis; 
   color: #f1f5f9;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* تحسينات إضافية للشاشات الصغيرة جداً (الهواتف الذكية) */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  .friv-board {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+
+  .game-tile {
+    height: 150px;
+    padding: 10px;
+  }
 }
